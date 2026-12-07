@@ -20,7 +20,7 @@ describe(api.v1.badge.metadata, () => {
     const mockReq = createRequest<ApiRequest>({
       query: {
         uniquehash: 8869034,
-        lmsUrl: "https://lms-example.com",
+        lmsUrl: "https://lms.example.org",
       },
     });
     const mockRes = createResponse<ApiResponse>();
@@ -33,7 +33,7 @@ describe(api.v1.badge.metadata, () => {
     const mockReq = createRequest<ApiRequest>({
       query: {
         uniquehash: "tesst9kkstr8turieotp89534",
-        lmsUrl: "lms-example.com",
+        lmsUrl: "lms.example.org",
       },
     });
     const mockRes = createResponse<ApiResponse>();
@@ -46,7 +46,7 @@ describe(api.v1.badge.metadata, () => {
     const mockReq = createRequest<ApiRequest>({
       query: {
         uniquehash: "testtesttest",
-        lmsUrl: "https://moodletest.org",
+        lmsUrl: "https://moodle.example.org",
       },
     });
     const mockRes = createResponse<ApiResponse>();
@@ -59,7 +59,7 @@ describe(api.v1.badge.metadata, () => {
     const mockReq = createRequest<ApiRequest>({
       query: {
         uniquehash: "testtesttest",
-        lmsUrl: "https://test.org",
+        lmsUrl: "https://nonexistent.example.invalid",
       },
     });
     const mockRes = createResponse<ApiResponse>();

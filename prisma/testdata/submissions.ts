@@ -10,7 +10,7 @@ export const submissionsTestData: Submission[] = [
     submitedAt: dateToJtc(faker.date.anytime()),
     submissionEmail: "aaa@example.com",
     consumerId: 1,
-    consumerName: "大阪市",
+    consumerName: "テスト市",
   },
   {
     badgeVcId: 101,
@@ -18,7 +18,7 @@ export const submissionsTestData: Submission[] = [
     submitedAt: dateToJtc(faker.date.anytime()),
     submissionEmail: "aaa@example.com",
     consumerId: 2,
-    consumerName: "大阪府",
+    consumerName: "テスト県",
   },
   {
     badgeVcId: 101,
@@ -26,7 +26,7 @@ export const submissionsTestData: Submission[] = [
     submitedAt: dateToJtc(faker.date.anytime()),
     submissionEmail: "aaa@example.com",
     consumerId: 3,
-    consumerName: "堺市",
+    consumerName: "テスト町",
   },
   {
     badgeVcId: 101,
@@ -34,7 +34,7 @@ export const submissionsTestData: Submission[] = [
     submitedAt: dateToJtc(faker.date.anytime()),
     submissionEmail: "aaa@example.com",
     consumerId: 4,
-    consumerName: "大阪市大学連合",
+    consumerName: "テスト大学連合",
   },
   {
     badgeVcId: 102,
@@ -42,7 +42,7 @@ export const submissionsTestData: Submission[] = [
     submitedAt: dateToJtc(faker.date.anytime()),
     submissionEmail: "aaa@example.com",
     consumerId: 1,
-    consumerName: "大阪市",
+    consumerName: "テスト市",
   },
   {
     badgeVcId: 102,
@@ -50,6 +50,6 @@ export const submissionsTestData: Submission[] = [
     submitedAt: dateToJtc(faker.date.anytime()),
     submissionEmail: "aaa@example.com",
     consumerId: 3,
-    consumerName: "堺市",
+    consumerName: "テスト町",
   },
 ];

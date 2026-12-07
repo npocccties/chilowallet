@@ -45,7 +45,7 @@ export async function getIfBadgeInfoSSO(userBadges: IfUserBadgeStatus[]): Promis
   return importingBadgeList;
 }
 
-// POSTデータのbadge_class_id...https://dev-lms.oku.cccties.org/badges/badge_json.php?id=17
+// POSTデータのbadge_class_id...https://moodle.example.org/badges/badge_json.php?id=17
 // LMSから取得したID...(number)
 function isMatchedBadgeClassId(badgeClassId: string, lms_url: string, id: number): boolean {
   return (badgeClassId === `${lms_url}/badges/badge_json.php?id=${id}`)
