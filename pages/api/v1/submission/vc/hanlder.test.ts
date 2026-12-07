@@ -3,6 +3,7 @@ import { createRequest, createResponse } from "node-mocks-http";
 
 import handler from "./index.api";
 
+import { sendCabinetForVc } from "@/server/services/submission.service";
 import { api } from "@/share/api";
 import { loginJwt } from "@/test-server/mocks/api/login/cookie";
 
@@ -11,6 +12,8 @@ type ApiResponse = NextApiResponse & ReturnType<typeof createResponse>;
 
 jest.mock("@/server/services/wallet.service");
 jest.mock("@/server/services/submission.service");
+
+const mockSendCabinetForVc = sendCabinetForVc as jest.MockedFunction<typeof sendCabinetForVc>;
 
 describe(api.v1.badge.metadata, () => {
   test("bodyが空だった場合に400が返る", async () => {
@@ -35,9 +38,11 @@ describe(api.v1.badge.metadata, () => {
         session_cookie: loginJwt,
       },
     });
+    mockSendCabinetForVc.mockResolvedValue({ reason_msg: "success", reason_code: 0 });
     const mockRes = createResponse<ApiResponse>();
 
     await handler(mockReq, mockRes);
     expect(mockRes.statusCode).toEqual(200);
+    expect(mockRes._getJSONData()).toEqual({ result: "success", reason_code: 0 });
   });
 });
