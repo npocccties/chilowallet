@@ -83,6 +83,16 @@ describe("convertVcFromBadge（Moodle 4.5 の授与）", () => {
       "2026-09-06T11:41:13+09:00",
       undefined,
     );
+    expect(mockVerifyVcRequest).toHaveBeenCalledWith("openid-vc://example");
+    expect(mockCalcPinhash).toHaveBeenCalledWith("1234", "salt");
+    expect(mockIssue).toHaveBeenCalledWith(
+      { pin: { salt: "salt" } },
+      "https://issuer.example.org/manifest",
+      "did:web:issuer.example.org",
+      {},
+      { pin: "pinhash" },
+    );
+    expect(mockGetWalletId).toHaveBeenCalledWith("learner1@example.org");
     expect(mockRegisterBadgeVc).toHaveBeenCalledWith({
       walletId: 10,
       lmsId: 1,

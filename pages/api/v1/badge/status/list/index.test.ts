@@ -141,6 +141,7 @@ describe("GET /api/v1/badge/status/list（Moodle 4.5 のバッジ）", () => {
     expect(res.statusCode).toBe(200);
     expect(error_code).toBe(errors.E10004);
     expect(lms_badge_list[0]).toEqual(expect.objectContaining({ enrolled: false, badge_class_id: `${LMS_URL}/badges/badge_json.php?id=2` }));
+    // 今の動き：issued が false ではなく undefined になり、JSON にしたとき項目ごと消える
     expect(lms_badge_list[0]).not.toHaveProperty("issued");
   });
 
