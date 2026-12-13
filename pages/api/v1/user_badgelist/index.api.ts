@@ -1,4 +1,3 @@
-import type { NextApiRequest, NextApiResponse } from "next";
 
 import { logEndForApi, logStartForApi, logStatus } from "@/constants/log";
 import { loggerError, loggerInfo } from "@/lib/logger";
@@ -6,6 +5,8 @@ import prisma from "@/lib/prisma";
 import { getUserInfoFormJwt } from "@/lib/userInfo";
 import { api } from "@/share/api";
 import { UserBadgeList } from "@/types/api/user_badgelist";
+
+import type { NextApiRequest, NextApiResponse } from "next";
 
 const apiPath = api.v1.user_badgelist;
 const ePortfolioUrl = process.env.NEXT_PUBLIC_E_PORTFOLIO_LINK;

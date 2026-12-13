@@ -1,13 +1,14 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import { createRequest, createResponse } from "node-mocks-http";
 
-import handler from "./index.api";
 
 import { errors } from "@/constants/error";
 import { validateOpenBadge } from "@/server/services/openBadge.service";
 import { api } from "@/share/api";
 import { loginJwt } from "@/test-server/mocks/api/login/cookie";
 import { mockBadgeMetaData } from "@/test-server/mocks/mockData";
+
+import handler from "./index.api";
 
 type ApiRequest = NextApiRequest & ReturnType<typeof createRequest>;
 type ApiResponse = NextApiResponse & ReturnType<typeof createResponse>;

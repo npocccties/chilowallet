@@ -1,10 +1,14 @@
 import { Box, Flex, Text, Link } from "@chakra-ui/react";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
-import AllBadge from "public/portal/all-badge.svg";
-import Issuer from "public/portal/issuer.svg"; // SVGRで読み込み済み
 import React, { useEffect, useId } from "react";
 import { MdLogout } from "react-icons/md";
+
+import Popover from "@/components/portal_components/Popover"
+import { getCookieValue } from "@/lib/cookie";
+import { getUserInfoFormJwt } from "@/lib/userInfo";
+import AllBadge from "public/portal/all-badge.svg";
+import Issuer from "public/portal/issuer.svg"; // SVGRで読み込み済み
 
 //import PopoverFlex from "@/components/portal_components/PopoverFlex"
 
@@ -12,9 +16,6 @@ import Menu from "./Menu";
 import { logoLink, dashboardTitle, dashboardLink, learningTitle, learningLink, issuerTitle, issuerInfos } from "./urls";
 import useDialog from "./use-dialog";
 
-import Popover from "@/components/portal_components/Popover"
-import { getCookieValue } from "@/lib/cookie";
-import { getUserInfoFormJwt } from "@/lib/userInfo";
 
 
 // import { BsWallet2 } from "react-icons/bs";

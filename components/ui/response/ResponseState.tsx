@@ -2,9 +2,10 @@ import { Box, Text } from "@chakra-ui/react";
 import { useRouter } from "next/router";
 import React, { ReactNode } from "react";
 
+import { pagePath } from "@/constants";
+
 import { SecondaryButton } from "../button/SecondaryButton";
 
-import { pagePath } from "@/constants";
 
 export const ResponseState = ({
   icon,
