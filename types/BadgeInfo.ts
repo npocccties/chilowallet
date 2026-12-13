@@ -30,7 +30,8 @@ export interface IfBadgeInfo {
 export type WisdomBadgeInfo = {
   name: string;
   description: string;
-  image: Image;
+  // Moodle 4.5 まではオブジェクト、5.2 以降は画像の URL の文字列のことがある（lib/moodleBadge の getBadgeImageUrl で読む）
+  image: Image | string;
   criteria: Criteria;
   issuer: Issuer;
   "@context": string;
@@ -38,7 +39,9 @@ export type WisdomBadgeInfo = {
   type: string;
   version: string;
   "@language": string;
-  alignments: Alignment[];
+  // Moodle 4.5 までは alignments、5.2 以降は alignment（lib/moodleBadge の getAlignments で読む）
+  alignments?: Alignment[];
+  alignment?: Alignment[];
 };
 
 export type KnowledgeBadgeInfo = {

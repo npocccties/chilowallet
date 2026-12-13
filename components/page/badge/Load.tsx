@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { LoadBadgeCard } from "@/components/ui/card/LoadBadgeCard";
 import { parseBadgeJson } from "@/functions/importBadge";
+import { getBadgeImageUrl } from "@/lib/moodleBadge";
 import { importBadgeConvertToVc } from "@/share/api/badgeImport/importBadgeConvertVc";
 import { fetchBadgeMetaDataApi } from "@/share/api/badgeMetaData/fetchBadgeMetaDataApi";
 import { ImportingBadgeStatus } from "@/types/BadgeInfo";
@@ -137,13 +138,13 @@ export const Load = ({ badgeList, metaDataList }: Props) => {
         {progressData.map((badge, idx) => {
           let iBadge = badgeList[idx];
           let badgeUrl = metaDataList[idx]?.badge.image as string || null;
-          // POSTデータの場合はbadge_json -> image -> idに、
+          // POSTデータの場合はbadge_json -> image -> id（Moodle 5.2 以降は image が URL の文字列）に、
           // LMSから取得した場合は、metaDataListに画像URLが入っている
           console.debug("iBadge.badge_json:", iBadge.badge_json);
           console.debug("iBadge.badgeurl:", iBadge.badgeurl);
           if (iBadge.badge_json) {
             const badge_json = parseBadgeJson(iBadge.badge_json);
-            badgeUrl = badge_json.image?.id? `${badge_json.image.id}` : iBadge.badgeurl;
+            badgeUrl = getBadgeImageUrl(badge_json) || iBadge.badgeurl;
           }
             
           return (

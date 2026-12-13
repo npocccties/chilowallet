@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 
 import { BadgeVcCardDetail } from "@/components/ui/card/LoadBadgeCard";
+import { getBadgeImageUrl } from "@/lib/moodleBadge";
 import { postSubmissionVc } from "@/share/api/submission/postSubmissionVc";
 
 type Badge = {
@@ -171,7 +172,8 @@ const Load = ({ badgeList, consumer, submissionEmail, externalLinkageId }: Props
             const cleanedJson = badgeVc?.badge_json?.replace(/[\u0000-\u001F]+/g, "");
             const parsedJson = cleanedJson ? JSON.parse(cleanedJson) : null;
             const description = parsedJson?.description;
-            const imageUrl = parsedJson?.image?.id || "";
+            // Moodle 4.5 までは image.id、5.2 以降は image が URL の文字列
+            const imageUrl = getBadgeImageUrl(parsedJson);
 
             badgeName = badgeVc.badge_name;
 
