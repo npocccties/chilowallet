@@ -26,6 +26,10 @@ export const getBadgeImageBase64 = async (image: unknown, lmsId: number): Promis
     if (!data || !/^data:image\/png;base64$/i.test(header)) {
       throw new Error("badge image is not a base64 PNG data URI");
     }
+    // 4.5 までのデータ URI も、中身が PNG であることを確かめる（URL のときと同じ）
+    if (!Buffer.from(data, "base64").subarray(0, 8).equals(PNG_SIGNATURE)) {
+      throw new Error("badge image is not a PNG");
+    }
     return data;
   }
 

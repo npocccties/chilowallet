@@ -32,6 +32,10 @@ describe("getBadgeImageBase64（Moodle 4.5：データ URI）", () => {
   test("PNG でないデータ URI は受け付けない", async () => {
     await expect(getBadgeImageBase64("data:image/svg+xml;base64,PHN2Zy8+", 1)).rejects.toThrow("not a base64 PNG");
   });
+
+  test("PNG のデータ URI でも、中身が PNG でなければ受け付けない", async () => {
+    await expect(getBadgeImageBase64("data:image/png;base64,PHN2Zy8+", 1)).rejects.toThrow("not a PNG");
+  });
 });
 
 describe("getBadgeImageBase64（Moodle 5.2 以降：画像の URL）", () => {

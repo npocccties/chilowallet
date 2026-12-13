@@ -54,15 +54,6 @@ const normalizeBase = (lmsUrl: string): string => {
   }
 };
 
-/** 2 つのバッジの ID が、同じ LMS の同じバッジを指しているか（ID の形と obversion は問わない） */
-export const isSameMoodleBadge = (a: string | null | undefined, b: string | null | undefined): boolean => {
-  if (a && b && a === b) return true;
-  const ka = parseMoodleBadgeClassId(a);
-  const kb = parseMoodleBadgeClassId(b);
-  if (!ka || !kb) return false;
-  return ka.id === kb.id && normalizeBase(ka.base) === normalizeBase(kb.base);
-};
-
 /** バッジの ID が、指定した LMS のバッジの番号を指しているか */
 export const isMoodleBadgeOf = (badgeClassId: string | null | undefined, lmsUrl: string, id: number): boolean => {
   const key = parseMoodleBadgeClassId(badgeClassId);

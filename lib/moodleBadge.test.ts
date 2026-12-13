@@ -13,7 +13,6 @@ import {
   getAlignments,
   getBadgeImageUrl,
   isMoodleBadgeOf,
-  isSameMoodleBadge,
   moodleBadgeClassIdCandidates,
   newFormBadgeJsonUrl,
   parseMoodleBadgeClassId,
@@ -58,16 +57,18 @@ describe("parseMoodleBadgeClassId", () => {
   });
 });
 
-describe("isSameMoodleBadge・isMoodleBadgeOf", () => {
-  test("旧い形と新しい形の ID が、同じ LMS の同じ番号なら同じバッジ", () => {
-    expect(isSameMoodleBadge(OLD_53, NEW_53)).toBe(true);
-    expect(isSameMoodleBadge(OLD_53, "https://lms53.example.org/badges/json/badge.php?id=2")).toBe(true);
+describe("isMoodleBadgeOf", () => {
+  test("旧い形と新しい形のどちらの ID でも、同じ LMS の同じ番号なら一致する", () => {
+    expect(isMoodleBadgeOf(OLD_53, "https://lms53.example.org", 2)).toBe(true);
+    expect(isMoodleBadgeOf("https://lms53.example.org/badges/json/badge.php?id=2", "https://lms53.example.org", 2)).toBe(
+      true,
+    );
   });
 
-  test("LMS が違う、または番号が違えば別のバッジ", () => {
-    expect(isSameMoodleBadge(OLD_45, NEW_53)).toBe(false);
-    expect(isSameMoodleBadge(NEW_53, badgeNew53.id)).toBe(false);
-    expect(isSameMoodleBadge(NEW_53, undefined)).toBe(false);
+  test("LMS が違う、番号が違う、ID がないときは一致しない", () => {
+    expect(isMoodleBadgeOf(OLD_45, "https://lms53.example.org", 2)).toBe(false);
+    expect(isMoodleBadgeOf(badgeNew53.id, "https://lms53.example.org", 2)).toBe(false);
+    expect(isMoodleBadgeOf(undefined, "https://lms53.example.org", 2)).toBe(false);
   });
 
   test("LMS の URL とバッジの番号で照合する（LMS の URL の末尾の / は問わない）", () => {
