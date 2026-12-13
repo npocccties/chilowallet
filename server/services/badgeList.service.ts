@@ -2,6 +2,7 @@ import { myBadgesList } from "./lmsAccess.service";
 
 import { errors } from "@/constants/error";
 import { loggerError } from "@/lib/logger";
+import { moodleBadgeClassIdCandidates } from "@/lib/moodleBadge";
 import prisma from "@/lib/prisma";
 import { BadgeListResponse } from "@/types/api/badge";
 import { IfBadgeInfo } from "@/types/BadgeInfo";
@@ -74,7 +75,8 @@ export const getVcBadge = async (
         badgeName: true,
       },
       where: {
-        badgeClassId: badgeClassId,
+        // 取り込んだときの形のバッジの ID が残っているので、同じバッジを指す形をまとめて探す（Moodle 5.2 以降で形が変わった）
+        badgeClassId: { in: moodleBadgeClassIdCandidates(badgeClassId) },
         walletId: walletId,
         lmsId: lmsId,
       },

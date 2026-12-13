@@ -3,6 +3,7 @@ import { errors } from "@/constants/error";
 import { logEndForApi, logStartForApi, logStatus } from "@/constants/log";
 import { convertUNIXorISOstrToJST, convertUTCtoJSTstr } from "@/lib/date";
 import { loggerDebug, loggerError, loggerInfo, loggerWarn } from "@/lib/logger";
+import { getAlignments } from "@/lib/moodleBadge";
 import { getUserInfoFormJwt } from "@/lib/userInfo";
 import { credentialDetail } from "@/server/repository/credentialDetail";
 import { findAllLmsList } from "@/server/repository/lmsList";
@@ -235,7 +236,13 @@ async function collectBadgesBy(
   let courseId: number = 0;
   let alignmentsTargeturl = "";
   try {
-    for (const alignment of badgeJson.alignments) {
+    // 関連づけは、Moodle 4.5 までは alignments、5.2 以降は alignment。
+    // 関連づけがない・バッジの JSON が取れないときは、これまでどおり E10005 にする
+    const alignments = getAlignments(badgeJson);
+    if (alignments.length === 0) {
+      throw new Error("no alignments in the badge json");
+    }
+    for (const alignment of alignments) {
       if (alignment.targetUrl.indexOf('course/view.php') != -1) {
         alignmentsTargeturl = alignment.targetUrl;
         const alignments_targeturl = new URL(alignmentsTargeturl);

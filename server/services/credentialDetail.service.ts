@@ -4,6 +4,7 @@ import { getWalletId } from "./wallet.service";
 import { credentialDetail } from "../repository/credentialDetail";
 
 import { convertUTCtoJSTstr } from "@/lib/date";
+import { getAlignments } from "@/lib/moodleBadge";
 import { BadgeVcSubmission } from "@/types/api/credential";
 import { KnowledgeBadges, VcDetailData } from "@/types/api/credential/detail";
 import { Alignment, WisdomBadgeInfo } from "@/types/BadgeInfo";
@@ -18,8 +19,10 @@ export const getCredentialDetail = async ({ badgeVcId, eppn }: { badgeVcId: numb
 
 export const getKnowledgeBadges = async (badgeMetaData: WisdomBadgeInfo) => {
   const knowledgeBadges: KnowledgeBadges = [];
-  const alignments: Alignment[] = badgeMetaData.alignments.filter((item) => item.targetUrl.includes("/badges"));
-  const courseInfo = badgeMetaData.alignments.find((item) => item.targetUrl.includes("/course"));
+  // 関連づけは、Moodle 4.5 までは alignments、5.2 以降は alignment
+  const allAlignments = getAlignments(badgeMetaData);
+  const alignments: Alignment[] = allAlignments.filter((item) => item.targetUrl.includes("/badges"));
+  const courseInfo = allAlignments.find((item) => item.targetUrl.includes("/course"));
 
   alignments.map((item) => {
     knowledgeBadges.push({ badgeName: item.targetName });
@@ -31,7 +34,7 @@ export const getKnowledgeBadges = async (badgeMetaData: WisdomBadgeInfo) => {
 export const createVcDetailData = (
   badgeVc: BadgeVc,
   submissionsHistories: BadgeVcSubmission[],
-  courseInfo: Alignment,
+  courseInfo: Alignment | undefined,
   description: string
 ) => {
   const vcDetailData: VcDetailData = {
@@ -43,7 +46,8 @@ export const createVcDetailData = (
     badgeExpires: convertUTCtoJSTstr(badgeVc.badgeExpires),
     lmsName: badgeVc.lmsName,
     vcDataPayload: badgeVc.vcDataPayload,
-    courseUrl: courseInfo.targetUrl,
+    // コースの関連づけがないバッジでは、コース情報を空にする
+    courseUrl: courseInfo?.targetUrl ?? "",
     submissions: submissionsHistories,
     description: description
   };

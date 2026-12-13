@@ -12,6 +12,10 @@ import assertion45 from "@/test-server/fixtures/moodle45/assertion.json";
 import badge45 from "@/test-server/fixtures/moodle45/badge.json";
 import badgeDeleted45 from "@/test-server/fixtures/moodle45/badge_deleted.json";
 import badgeWithoutAlignments45 from "@/test-server/fixtures/moodle45/badge_without_alignments.json";
+import assertionNew53 from "@/test-server/fixtures/moodle53/assertion_new.json";
+import assertionUpgraded53 from "@/test-server/fixtures/moodle53/assertion_upgraded.json";
+import badgeNew53 from "@/test-server/fixtures/moodle53/badge_new.json";
+import badgeUpgraded53 from "@/test-server/fixtures/moodle53/badge_upgraded.json";
 import { loginJwt } from "@/test-server/mocks/api/login/cookie";
 
 import handler from "./index.api";
@@ -154,5 +158,66 @@ describe("GET /api/v1/badge/status/list（Moodle 4.5 のバッジ）", () => {
 
     expect(res.statusCode).toBe(200);
     expect(res._getJSONData().user_badgestatuslist.error_code).toBe(errors.E10003);
+  });
+});
+
+describe("GET /api/v1/badge/status/list（Moodle 5.3 のバッジ）", () => {
+  const LMS53_URL = "https://lms53.example.org";
+  const lms53 = { lmsId: 3, lmsName: "テスト用の Moodle 5.3", lmsUrl: LMS53_URL, ssoEnabled: true };
+
+  beforeEach(() => {
+    jest.resetAllMocks();
+    mockGetWalletId.mockResolvedValue(10);
+    mockFindAllLmsList.mockResolvedValue([lms53]);
+    mockGetVcBadges.mockResolvedValue([]);
+    mockGetVcBadge.mockResolvedValue(null);
+    mockGetCourseListFromMoodle.mockResolvedValue([course2]);
+  });
+
+  test.each([
+    ["4.5 から上げたバッジ", assertionUpgraded53, badgeUpgraded53, "0123456789abcdef0123456789abcdef01234567"],
+    ["5.3 で新しく作ったバッジ", assertionNew53, badgeNew53, "fedcba9876543210fedcba9876543210fedcba98"],
+  ])("%s：alignment のコースの URL からコースを結びつけ、エラーにしない", async (_label, assertion, badge, hash) => {
+    mockMyBadgesList.mockResolvedValue([{ id: 2, uniquehash: hash, dateissued: 1788662473 }]);
+    mockMyOpenBadge.mockResolvedValue(assertion);
+    mockGetBadgeJson.mockResolvedValue(badge);
+
+    const res = await callApi();
+
+    expect(res.statusCode).toBe(200);
+    expect(mockGetBadgeJson).toHaveBeenCalledWith(assertion.badge.id);
+    const { error_code, lms_badge_list } = res._getJSONData().user_badgestatuslist;
+    expect(error_code).toBe("");
+    expect(lms_badge_list).toHaveLength(1);
+    expect(lms_badge_list[0]).toEqual(
+      expect.objectContaining({
+        enrolled: true,
+        issued: true,
+        imported: false,
+        course_id: 2,
+        badge_class_id: badge.id,
+      }),
+    );
+  });
+
+  test("取り込み済みのバッジを、新しい形のバッジの ID で探す（DB の旧い形の ID との照合は getVcBadge が受け持つ）", async () => {
+    mockMyBadgesList.mockResolvedValue([
+      { id: 2, uniquehash: "0123456789abcdef0123456789abcdef01234567", dateissued: 1788662473 },
+    ]);
+    mockMyOpenBadge.mockResolvedValue(assertionUpgraded53);
+    mockGetBadgeJson.mockResolvedValue(badgeUpgraded53);
+    mockGetVcBadge.mockResolvedValue({
+      badgeVcId: 16,
+      badgeExpires: null,
+      createdAt: new Date("2026-12-13T04:49:25Z"),
+      badgeIssuerName: "テスト用の発行者",
+      badgeName: "テストコース (v1.0)",
+    });
+
+    const res = await callApi();
+
+    expect(mockGetVcBadge).toHaveBeenCalledWith(badgeUpgraded53.id, 10, 3);
+    const { lms_badge_list } = res._getJSONData().user_badgestatuslist;
+    expect(lms_badge_list[0]).toEqual(expect.objectContaining({ imported: true, badge_vc_id: 16 }));
   });
 });

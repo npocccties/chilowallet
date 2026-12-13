@@ -5,6 +5,7 @@ import { moodleRetryConfig } from "@/configs/retry";
 import { errors } from "@/constants/error";
 import { logStatus } from "@/constants/log";
 import { loggerDebug, loggerError, loggerInfo } from "@/lib/logger";
+import { newFormBadgeJsonUrl } from "@/lib/moodleBadge";
 import { retryRequest } from "@/lib/retryRequest";
 import { encodeReqestGetUrlParams } from "@/lib/url";
 import { IfBadgeInfo, IfCourseInfo, IfUserInfo } from "@/types/BadgeInfo";
@@ -210,6 +211,15 @@ export const getBadgeJson = async (url: string): Promise<any> => {
     const openBadgeMeta = await retryRequest(() => {
       return axios.get(url).then((res) => res.data);
     }, moodleRetryConfig);
+
+    // Moodle 5.2 以降では、旧い形のバッジの ID（/badges/badge_json.php?id=N）は発行者の JSON に転送される。
+    // そのときは、新しい形の URL でバッジの JSON を取り直す
+    const newFormUrl = newFormBadgeJsonUrl(url);
+    if (newFormUrl && openBadgeMeta?.type === "Issuer") {
+      return await retryRequest(() => {
+        return axios.get(newFormUrl).then((res) => res.data);
+      }, moodleRetryConfig);
+    }
 
     return openBadgeMeta;
   } catch (err) {

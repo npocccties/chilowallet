@@ -1,3 +1,4 @@
+import { isMoodleBadgeOf } from "@/lib/moodleBadge";
 import { importBadgeConvertToVc } from "@/share/api/badgeImport/importBadgeConvertVc";
 import { fetchBadgeListApi } from "@/share/api/badgeList/fetchBadgeListApi";
 import { fetchBadgeMetaDataApi } from "@/share/api/badgeMetaData/fetchBadgeMetaDataApi";
@@ -46,9 +47,11 @@ export async function getIfBadgeInfoSSO(userBadges: IfUserBadgeStatus[]): Promis
 }
 
 // POSTデータのbadge_class_id...https://moodle.example.org/badges/badge_json.php?id=17
+//   （Moodle 5.2 以降は https://moodle.example.org/badges/json/badge.php?id=17&obversion=v2p0）
 // LMSから取得したID...(number)
+// URL の形ではなく、LMS の場所とバッジの番号で照合する
 function isMatchedBadgeClassId(badgeClassId: string, lms_url: string, id: number): boolean {
-  return (badgeClassId === `${lms_url}/badges/badge_json.php?id=${id}`)
+  return isMoodleBadgeOf(badgeClassId, lms_url, id);
 }
 
 export function parseBadgeJson(badgeJson: string): any {
