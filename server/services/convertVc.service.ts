@@ -1,3 +1,4 @@
+import { getBadgeImageBase64 } from "./badgeImage.service";
 import { issue } from "./issue.service";
 import { issueRequest } from "./issueRequest.service";
 import { getManifest } from "./manifest.service";
@@ -22,9 +23,8 @@ type Arg = {
 };
 
 export const convertVcFromBadge = async ({ apiPath, badgeMetaData, email, eppn, lmsId, lmsName, uniquehash }: Arg) => {
-  const { image } = badgeMetaData.badge;
-  // image : "data:image/png;base64,iVBORw0KGg..."; // base64エンコードされた画像データ
-  const base64ImageWithoutPrefix = image.split(",")[1];
+  // 画像は、Moodle 4.5 まではデータ URI、5.2 以降は画像の URL（badgeImage.service）
+  const base64ImageWithoutPrefix = await getBadgeImageBase64(badgeMetaData.badge.image, lmsId);
 
   const openBadgeImage = await setOpenBadgeMetadataToImage(base64ImageWithoutPrefix, badgeMetaData);
 
