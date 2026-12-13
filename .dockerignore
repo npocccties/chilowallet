@@ -7,3 +7,6 @@ db
 .dockerignore
 .next
 .git
+# DB のデータとバックアップのダンプ（postgresql/data/chilowallet.dump など）を、イメージに入れない
+postgresql/
+image-versions.log

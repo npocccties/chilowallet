@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   https-portal:
     image: steveltn/https-portal:1
@@ -19,7 +17,8 @@ services:
       - web
 
   web:
-    image: nginx:1.23.1
+    # nginx は stable 系（1.30）。パッチ版は起動時の pull で取り込み、毎年4月に次の stable 系へ上げる
+    image: nginx:1.30
     expose:
       - 8080
     networks:
