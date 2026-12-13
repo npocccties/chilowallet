@@ -1,6 +1,4 @@
-import { atom, useRecoilValue, useSetRecoilState } from "recoil";
-
-import { RECOIL_ATOMS_KEYS } from "../../keys";
+import { atom, useAtomValue, useSetAtom } from "jotai";
 
 type ProcessingScreenGetters = {
   useProcessingScreen: () => boolean;
@@ -12,13 +10,10 @@ type ProcessingScreenActions = {
   };
 };
 
-const processingScreenState = atom<boolean>({
-  key: RECOIL_ATOMS_KEYS.LOADING_SCREEN_STATE,
-  default: false,
-});
+const processingScreenState = atom<boolean>(false);
 
 const useProcessingScreen = () => {
-  return useRecoilValue(processingScreenState);
+  return useAtomValue(processingScreenState);
 };
 
 export const processingScreenGetters: ProcessingScreenGetters = {
@@ -26,7 +21,7 @@ export const processingScreenGetters: ProcessingScreenGetters = {
 };
 
 const useShowProcessingScreen = () => {
-  const setState = useSetRecoilState(processingScreenState);
+  const setState = useSetAtom(processingScreenState);
   const processingTasks: Set<() => Promise<void>> = new Set();
 
   const showProcessiongScreen = async <T>(callback: () => Promise<any>): Promise<T> => {

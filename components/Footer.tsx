@@ -4,7 +4,7 @@ import React, { memo } from "react";
 const copyrightLink = process.env.NEXT_PUBLIC_COPYRIGHT_LINK as string;
 const copyright = process.env.NEXT_PUBLIC_COPYRIGHT as string;
 
-export const Footer: React.VFC = memo(() => {
+export const Footer: React.FC = memo(() => {
   return (
     <Flex
       minH={"64px"}
@@ -20,3 +20,5 @@ export const Footer: React.VFC = memo(() => {
     </Flex>
   );
 });
+
+Footer.displayName = "Footer";

@@ -1,19 +1,17 @@
+import { atom, useAtomValue, useSetAtom } from "jotai";
 import { useCallback } from "react";
-import { atom, useRecoilValue, useSetRecoilState } from "recoil";
+
+
+import { fetchBadgeMetaDataApi } from "@/share/api/badgeMetaData/fetchBadgeMetaDataApi";
+import { BadgeMetaDataReqestParam } from "@/types/api/badge";
 
 import { BadgeMetaDataGetters, BadgeMetaDataState, BadgeMetaDataActions } from "./types";
 
-import { fetchBadgeMetaDataApi } from "@/share/api/badgeMetaData/fetchBadgeMetaDataApi";
-import { RECOIL_ATOMS_KEYS } from "@/share/store/keys";
-import { BadgeMetaDataReqestParam } from "@/types/api/badge";
-
-const badgeMetaDataState = atom<BadgeMetaDataState>({
-  key: RECOIL_ATOMS_KEYS.BADGE_METADATA_STATE,
-  default: undefined,
-});
+// 初期値が undefined だと、jotai の型が読み取り専用の atom を選ぶので、型を明示する
+const badgeMetaDataState = atom<BadgeMetaDataState>(undefined as BadgeMetaDataState);
 
 const useBadgeMetaData = () => {
-  return useRecoilValue(badgeMetaDataState);
+  return useAtomValue(badgeMetaDataState);
 };
 
 export const badgeMetadataGetters: BadgeMetaDataGetters = {
@@ -21,7 +19,7 @@ export const badgeMetadataGetters: BadgeMetaDataGetters = {
 };
 
 const useFetchBadgeMetaData = () => {
-  const setState = useSetRecoilState(badgeMetaDataState);
+  const setState = useSetAtom(badgeMetaDataState);
 
   const fetchBadgeMetaData = useCallback(
     async (params: BadgeMetaDataReqestParam) => {

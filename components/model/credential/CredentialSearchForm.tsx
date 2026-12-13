@@ -16,7 +16,7 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { isAfter, isSameDay } from "date-fns";
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 import { z } from "zod";
 
 import { PrimaryButton } from "@/components/ui/button/PrimaryButton";
@@ -71,7 +71,11 @@ export const SearchForm = () => {
     handleSubmit,
     watch,
     formState: { isSubmitting, errors },
-  } = useForm<SearchFormItem>({ resolver: zodResolver(formSchema) });
+  } = useForm<SearchFormItem>({
+    // スキーマはフォームの一部の項目だけを確かめるので、フォームの型と一致しない。@hookform/resolvers 5 から型の照合が
+    // 厳しくなったので、型だけフォームに合わせる（動きは前と同じ）
+    resolver: zodResolver(formSchema) as unknown as Resolver<SearchFormItem>,
+  });
   const { issuedFrom, issuedTo } = watch();
 
   const onSubmit = async (values: SearchFormItem) => {

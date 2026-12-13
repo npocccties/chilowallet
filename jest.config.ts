@@ -19,7 +19,8 @@ async function jestConfig() {
   const nextJestConfig = await createJestConfig(customJestConfig)();
   return {
     ...nextJestConfig,
-    transformIgnorePatterns: [`/node_modules/(?!${["uuid", "jose"].join("|")})`],
+    // ESM で配られている依存（uuid・jose）は変換する。ほかの依存の中に入っている uuid（@azure/msal-node の下など）も対象にする
+    transformIgnorePatterns: [`/node_modules/(?!(?:.+/node_modules/)?(?:${["uuid", "jose"].join("|")})/)`],
   };
 }
 

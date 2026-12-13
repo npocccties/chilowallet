@@ -24,7 +24,7 @@ import { Grid, GridItem, Image, Text ,
   
   export const BadgeVcCardDetail = (props: BadgeVcCardDetailProps) => {
     const { badgeVc, onDeleteClick, badgeExportData } = props
-    const cancelRef = useRef();
+    const cancelRef = useRef<HTMLButtonElement>(null);
     const vcPayload = badgeVc.vcDataPayload && JSON.parse(badgeVc.vcDataPayload);
     const image = vcPayload?.vc?.credentialSubject.photo;
     const isDeleteDisabled = badgeVc.submissions.length !== 0;

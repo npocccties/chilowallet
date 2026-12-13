@@ -125,4 +125,7 @@ const MyBadgesListSp = memo(
   },
 );
 
+MyBadgesList.displayName = "MyBadgesList";
+MyBadgesListSp.displayName = "MyBadgesListSp";
+
 export { MyBadgesList, MyBadgesListSp };

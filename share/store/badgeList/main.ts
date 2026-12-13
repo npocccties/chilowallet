@@ -1,20 +1,16 @@
+import { atom, useAtomValue, useSetAtom } from "jotai";
 import { useCallback } from "react";
-import { atom, useRecoilValue, useSetRecoilState } from "recoil";
 
 import { fetchBadgeListApi } from "@/share/api/badgeList/fetchBadgeListApi";
 import { BadgeListActions, BadgeListGetters, BadgeListState } from "@/share/store/badgeList/types";
-import { RECOIL_ATOMS_KEYS } from "@/share/store/keys";
 import { BadgeListReqestParam } from "@/types/api/badge";
 
 const defaultState: BadgeListState = { badgeList: [] };
 
-const badgeListState = atom<BadgeListState>({
-  key: RECOIL_ATOMS_KEYS.BADGE_LIST_STATE,
-  default: defaultState,
-});
+const badgeListState = atom<BadgeListState>(defaultState);
 
 const useBadgeList = () => {
-  return useRecoilValue(badgeListState);
+  return useAtomValue(badgeListState);
 };
 
 export const badgeListGetters: BadgeListGetters = {
@@ -22,7 +18,7 @@ export const badgeListGetters: BadgeListGetters = {
 };
 
 const useFetchBadgeList = () => {
-  const setState = useSetRecoilState(badgeListState);
+  const setState = useSetAtom(badgeListState);
 
   const fetchBadgeList = useCallback(
     async (param: BadgeListReqestParam) => {
@@ -42,7 +38,7 @@ const useFetchBadgeList = () => {
 };
 
 const useClearBadgeList = () => {
-  const setState = useSetRecoilState(badgeListState);
+  const setState = useSetAtom(badgeListState);
 
   const clearBadgeList = useCallback(() => {
     setState(() => {

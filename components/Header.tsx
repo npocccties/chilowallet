@@ -99,3 +99,5 @@ export const Header: React.FC<Props> = memo(({ onOpen, showContents = true }) =>
     </Box>
   );
 });
+
+Header.displayName = "Header";

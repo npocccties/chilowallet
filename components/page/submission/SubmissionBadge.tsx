@@ -12,7 +12,7 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 
 import { PrimaryButton } from "@/components/ui/button/PrimaryButton";
 import { sessionStorageKey } from "@/constants";
@@ -70,7 +70,9 @@ export const SubmissionBadge = ({ badgeList, badgeConsumers }: Props) => {
     defaultValues: {
       consumerId: "",
     },
-    resolver: zodResolver(sendEmailFormSchema),
+    // スキーマはフォームの一部の項目だけを確かめるので、フォームの型と一致しない。@hookform/resolvers 5 から型の照合が
+    // 厳しくなったので、型だけフォームに合わせる（動きは前と同じ）
+    resolver: zodResolver(sendEmailFormSchema) as unknown as Resolver<InputForm>,
   });
 
   const sameIdForEmail = watch("sameIdForEmail");

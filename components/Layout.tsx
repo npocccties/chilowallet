@@ -15,7 +15,7 @@ export interface LayoutProps {
   align?: string;
 }
 
-export const Layout: React.VFC<LayoutProps> = ({ children, maxW, textAlign, align, showHeaderContents = true }) => {
+export const Layout: React.FC<LayoutProps> = ({ children, maxW, textAlign, align, showHeaderContents = true }) => {
   // const { isOpen, onOpen, onClose } = useDisclosure();
   const returnTo = useBackUrl();
   return (

@@ -1,22 +1,18 @@
+import { atom, useAtomValue, useSetAtom } from "jotai";
 import { useCallback } from "react";
-import { atom, useRecoilValue, useSetRecoilState } from "recoil";
 
 import { postDeleteCredential } from "@/share/api/credentialDetail/postDeleteCredential";
 import { VcDetailActions, VcDetailGetters } from "@/share/store/credentialDetail/types";
-import { RECOIL_ATOMS_KEYS } from "@/share/store/keys";
 import { VcDetailData } from "@/types/api/credential/detail";
 
 const defaultValue: VcDetailData | {} = {
   vcDetaildata: {},
 };
 
-const vcDetailState = atom<VcDetailData | {}>({
-  key: RECOIL_ATOMS_KEYS.CREDENTIAL_DETAIL_STATE,
-  default: defaultValue,
-});
+const vcDetailState = atom<VcDetailData | {}>(defaultValue);
 
 const useVcDetail = () => {
-  return useRecoilValue(vcDetailState);
+  return useAtomValue(vcDetailState);
 };
 
 export const vcDetailGetters: VcDetailGetters = {
@@ -25,7 +21,7 @@ export const vcDetailGetters: VcDetailGetters = {
 
 /**  credentialDetail の fetch */
 const useSetVcDetail = () => {
-  const setState = useSetRecoilState(vcDetailState);
+  const setState = useSetAtom(vcDetailState);
 
   const setVcDetail = useCallback(
     async (vcDetailData: VcDetailData) => {
@@ -44,7 +40,7 @@ const useSetVcDetail = () => {
 
 /**  credential の delete */
 const useDeleteCredential = () => {
-  const setState = useSetRecoilState(vcDetailState);
+  const setState = useSetAtom(vcDetailState);
 
   const deleteCredential = useCallback(
     async (badgeVcId: number) => {
