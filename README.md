@@ -33,7 +33,7 @@ docker compose -f docker-compose.dev-local.yml down -v
 
 `next-env.d.ts` は Next.js が作り直すファイルなので、Git の管理から外しています。`next dev`・`next build` の前に型のチェック（`npx tsc --noEmit`）やエディターの型の表示を使うときは、先に `npx next typegen` を実行してください。
 
-Next.js 16 の開発サーバー（`npm run dev`）は Turbopack で動きます。WSL や Mac の Docker で、ファイルを変えても画面が更新されない場合は、webpack とポーリングで動かしてください（SVG の読み込みは Turbopack の設定にしかないので、その場合は SVG を使う画面の表示が崩れることがあります）。
+Next.js 16 の開発サーバー（`npm run dev`）は Turbopack で動きます。WSL や Mac の Docker で、ファイルを変えても画面が更新されない場合は、webpack とポーリングで動かしてください。
 ```
 WATCHPACK_POLLING=true npx next dev --webpack
 ```

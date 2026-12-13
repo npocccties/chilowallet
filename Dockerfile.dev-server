@@ -1,7 +1,7 @@
 # NOTE: ref https://github.com/vercel/next.js/tree/canary/examples/with-docker-multi-env
 
 # base stage
-# Node は 26 系（LTS）の最新のパッチ版を使う。本番は app_start.sh が、ビルドの前にイメージを pull する
+# Node は 26 系（LTS）の最新のパッチ版を使う（開発サーバーでは、必要に応じて docker pull node:26-alpine で取り込む）
 FROM node:26-alpine AS base
 
 # deps stage

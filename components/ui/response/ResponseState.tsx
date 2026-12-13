@@ -6,7 +6,6 @@ import { pagePath } from "@/constants";
 
 import { SecondaryButton } from "../button/SecondaryButton";
 
-
 export const ResponseState = ({
   icon,
   status,

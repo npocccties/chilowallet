@@ -16,8 +16,6 @@ import Menu from "./Menu";
 import { logoLink, dashboardTitle, dashboardLink, learningTitle, learningLink, issuerTitle, issuerInfos } from "./urls";
 import useDialog from "./use-dialog";
 
-
-
 // import { BsWallet2 } from "react-icons/bs";
 // import { TbDeviceDesktopAnalytics } from "react-icons/tb";
 // import NextLink from "next/link";
@@ -31,7 +29,6 @@ type Props = {
   showContents: boolean;
   //onOpen: () => void;
 };
-
 
 export const PortalHeader: React.FC<Props> = ({ showContents }) => {
   //const [userName, setUserName] = useState("Unknown");

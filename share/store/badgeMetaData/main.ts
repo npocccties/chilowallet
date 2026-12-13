@@ -1,7 +1,6 @@
 import { atom, useAtomValue, useSetAtom } from "jotai";
 import { useCallback } from "react";
 
-
 import { fetchBadgeMetaDataApi } from "@/share/api/badgeMetaData/fetchBadgeMetaDataApi";
 import { BadgeMetaDataReqestParam } from "@/types/api/badge";
 

@@ -1,4 +1,3 @@
-
 import { axiosClient } from "@/lib/axios";
 import { SubmissionVcRequestParam } from "@/types/api/submission";
 import { SubmissionResponseStatus } from "@/types/status";

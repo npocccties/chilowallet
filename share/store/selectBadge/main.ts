@@ -3,7 +3,6 @@ import { useCallback } from "react";
 
 import { SelectBadgeState, SelectBadgeGetters, SelectBadgeActions } from "./types";
 
-
 const defaultState = {
   email: "",
   uniquehash: "",
