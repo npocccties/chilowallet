@@ -116,6 +116,10 @@ DB だけを先に起動してから流し込みます。
    ```
    ( set -a; . ./.env; set +a; f="${DUMP_BACKUP_DIR:?}/chilowallet.dump_$(date +%Y%m%d).tar.gz"; [ -e "$f" ] && sudo mv "$f" "${f%.tar.gz}-pg13.tar.gz"; true )
    ./app_stop.sh
+   ls -l --time-style=full-iso /var/chilowallet.dump
+   ```
+   `ls` の時刻が今であることを確かめてから、19 のバックアップを別名にする。時刻が古いときは、`app_stop.sh` のバックアップが失敗していて、`/var/chilowallet.dump` は前に取ったものなので、付け替えずに次へ進む（19 のデータの控えは、手順 5 の 2 で取ったもの）。
+   ```
    sudo mv /var/chilowallet.dump /var/chilowallet-pg19.dump
    ( set -a; . ./.env; set +a; f="${DUMP_BACKUP_DIR:?}/chilowallet.dump_$(date +%Y%m%d).tar.gz"; [ -e "$f" ] && sudo mv "$f" "${f%.tar.gz}-pg19.tar.gz"; true )
    ```
