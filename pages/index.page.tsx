@@ -1,9 +1,10 @@
 import { useRouter } from "next/router";
 import { useEffect } from "react";
 
+import { pagePath } from "@/constants";
+
 import type { GetServerSidePropsResult, NextPage } from "next";
 
-import { pagePath } from "@/constants";
 /*
 import { logStartForPageSSR } from "@/constants/log";
 import { loggerInfo } from "@/lib/logger";

@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-import type { NextApiRequest, NextApiResponse } from "next";
 
 import { errors } from "@/constants/error";
 import { logEndForApi, logStartForApi, logStatus } from "@/constants/log";
@@ -12,6 +11,8 @@ import { getWalletId } from "@/server/services/wallet.service";
 import { api } from "@/share/api";
 import { ErrorResponse } from "@/types/api/error";
 import { SubmissionResponseStatus } from "@/types/status";
+
+import type { NextApiRequest, NextApiResponse } from "next";
 
 const apiPath = api.v1.submission.vc;
 

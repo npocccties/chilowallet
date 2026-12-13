@@ -9,6 +9,7 @@ import {
     Link,
     Text
 } from "@chakra-ui/react";
+
 import Issuer from "public/portal/issuer.svg"; // SVGRで読み込み済み
 
 import { urlInfo } from "./urls"

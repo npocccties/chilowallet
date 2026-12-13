@@ -29,7 +29,7 @@ export const BadgeList = ({
   lmsList: SafeLmsList[];
   setIsBadgeSelect: Dispatch<SetStateAction<boolean>>;
 }) => {
-  const cancelRef = useRef();
+  const cancelRef = useRef<HTMLButtonElement>(null);
   const { badgeList, loginError } = badgeListGetters.useBadgeList();
   const selectBadge = selectBadgeGetters.useSelectBadgeData();
   const { fetchBadgeList } = badgeListActions.useFetchBadgeList();

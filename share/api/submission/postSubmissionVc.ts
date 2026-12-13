@@ -1,10 +1,9 @@
-import { api } from "..";
-
 import { axiosClient } from "@/lib/axios";
 import { SubmissionVcRequestParam } from "@/types/api/submission";
 import { SubmissionResponseStatus } from "@/types/status";
 
-const apiPath = api.v1.submission.vc;
+import { api } from "..";
+
 export interface PostSubmissionResponse {
   result: SubmissionResponseStatus;
   reason_code?: number;

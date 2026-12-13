@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-import type { NextApiRequest, NextApiResponse } from "next";
 
 import { errors } from "@/constants/error";
 import { logEndForApi, logStartForApi, logStatus } from "@/constants/log";
@@ -9,6 +8,8 @@ import { myOpenBadge } from "@/server/services/lmsAccess.service";
 import { api } from "@/share/api";
 import { BadgeMetaDataApiResponse } from "@/share/api/badgeMetaData/fetchBadgeMetaDataApi";
 import { ErrorResponse } from "@/types/api/error";
+
+import type { NextApiRequest, NextApiResponse } from "next";
 
 const querySchema = z.object({
   uniquehash: z.string(),

@@ -1,12 +1,11 @@
+import { atom, useAtomValue, useSetAtom } from "jotai";
 import { useCallback } from "react";
-import { atom, useRecoilValue, useSetRecoilState } from "recoil";
 
 import {
   fetchCredentialListApi,
   fetchSearchCredentialListApi,
 } from "@/share/api/credentialList/fetchCredentialListApi";
 import { CredentialListActions, CredentialListGetters, CredentialListState } from "@/share/store/credentialList/types";
-import { RECOIL_ATOMS_KEYS } from "@/share/store/keys";
 import { SearchFormItem } from "@/types/api/credential";
 
 const defaultState: CredentialListState = {
@@ -19,14 +18,11 @@ const defaultState: CredentialListState = {
 };
 
 // state はそのまま export しない
-const credentialListState = atom<CredentialListState>({
-  key: RECOIL_ATOMS_KEYS.CREDENTIAL_LIST_STATE,
-  default: defaultState,
-});
+const credentialListState = atom<CredentialListState>(defaultState);
 
 // Getter的役割
 const useCredentialList = () => {
-  return useRecoilValue(credentialListState);
+  return useAtomValue(credentialListState);
 };
 
 export const credentialListGetters: CredentialListGetters = {
@@ -36,7 +32,7 @@ export const credentialListGetters: CredentialListGetters = {
 // Action をカスタムフックとして定義
 // credentialList の fetch
 const useFetchCredentialList = () => {
-  const setState = useSetRecoilState(credentialListState);
+  const setState = useSetAtom(credentialListState);
 
   const fetchCredentialList = useCallback(async () => {
     const data = await fetchCredentialListApi();
@@ -53,7 +49,7 @@ const useFetchCredentialList = () => {
 
 // 検索リクエスト時のAction
 const useSearchCredentialList = () => {
-  const setState = useSetRecoilState(credentialListState);
+  const setState = useSetAtom(credentialListState);
 
   const searchCredentialList = useCallback(
     async (param: SearchFormItem) => {
@@ -73,7 +69,7 @@ const useSearchCredentialList = () => {
 
 // sort時のAction
 const useSortOrderCredentialList = () => {
-  const setState = useSetRecoilState(credentialListState);
+  const setState = useSetAtom(credentialListState);
 
   const sortOrderCredentialList = useCallback(
     (sortOrder: string) => {
@@ -107,7 +103,7 @@ const useSortOrderCredentialList = () => {
 
 // /** Badgeを追加 */
 // const useSetBadgeVc = () => {
-//   const setState = useSetRecoilState(badgeListState);
+//   const setState = useSetAtom(badgeListState);
 
 //   // 引数がある場合は、useCallbackの第一引数へ記述
 //   const setBadge = useCallback(

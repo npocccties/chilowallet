@@ -1,9 +1,7 @@
+import { atom, useAtomValue, useSetAtom } from "jotai";
 import { useCallback } from "react";
-import { atom, useRecoilValue, useSetRecoilState } from "recoil";
 
 import { SelectBadgeState, SelectBadgeGetters, SelectBadgeActions } from "./types";
-
-import { RECOIL_ATOMS_KEYS } from "@/share/store/keys";
 
 const defaultState = {
   email: "",
@@ -12,13 +10,10 @@ const defaultState = {
   lmsName: "",
 };
 
-const selectBadgeState = atom<SelectBadgeState>({
-  key: RECOIL_ATOMS_KEYS.SELECT_BADGE_STATE,
-  default: defaultState,
-});
+const selectBadgeState = atom<SelectBadgeState>(defaultState);
 
 const useSelectBadgeData = () => {
-  return useRecoilValue(selectBadgeState);
+  return useAtomValue(selectBadgeState);
 };
 
 export const selectBadgeGetters: SelectBadgeGetters = {
@@ -26,7 +21,7 @@ export const selectBadgeGetters: SelectBadgeGetters = {
 };
 
 const useSelectBadge = () => {
-  const setState = useSetRecoilState(selectBadgeState);
+  const setState = useSetAtom(selectBadgeState);
 
   const setSelectBadge = useCallback(
     (params: SelectBadgeState) => {

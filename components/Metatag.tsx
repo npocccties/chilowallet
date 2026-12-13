@@ -6,7 +6,7 @@ export interface MetatagProps {
   description: string;
 }
 
-export const Metatag: React.VFC<MetatagProps> = ({ title, description }) => {
+export const Metatag: React.FC<MetatagProps> = ({ title, description }) => {
   return (
     <Head>
       <title>{title}</title>

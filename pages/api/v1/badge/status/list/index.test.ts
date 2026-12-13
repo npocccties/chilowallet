@@ -1,7 +1,6 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import { createRequest, createResponse } from "node-mocks-http";
 
-import handler from "./index.api";
 
 import { errors } from "@/constants/error";
 import { findAllLmsList } from "@/server/repository/lmsList";
@@ -14,6 +13,8 @@ import badge45 from "@/test-server/fixtures/moodle45/badge.json";
 import badgeDeleted45 from "@/test-server/fixtures/moodle45/badge_deleted.json";
 import badgeWithoutAlignments45 from "@/test-server/fixtures/moodle45/badge_without_alignments.json";
 import { loginJwt } from "@/test-server/mocks/api/login/cookie";
+
+import handler from "./index.api";
 
 type ApiRequest = NextApiRequest & ReturnType<typeof createRequest>;
 type ApiResponse = NextApiResponse & ReturnType<typeof createResponse>;

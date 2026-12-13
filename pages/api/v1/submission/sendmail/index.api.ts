@@ -2,7 +2,6 @@ import crypto from "crypto";
 
 import { z } from "zod";
 
-import type { NextApiRequest, NextApiResponse } from "next";
 
 import { errors } from "@/constants/error";
 import { logEndForApi, logStartForApi, logStatus } from "@/constants/log";
@@ -11,6 +10,8 @@ import { sendMail } from "@/server/services/submission.service";
 import { api } from "@/share/api";
 import { ErrorResponse } from "@/types/api/error";
 import { SendMail } from "@/types/api/submission";
+
+import type { NextApiRequest, NextApiResponse } from "next";
 
 type SuccessResponse = SendMail;
 

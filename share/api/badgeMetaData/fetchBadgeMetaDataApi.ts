@@ -1,8 +1,9 @@
-import { api } from "..";
 
 import { axiosClient } from "@/lib/axios";
 import { BadgeMetaDataReqestParam } from "@/types/api/badge";
 import { BadgeMetaData } from "@/types/badgeInfo/metaData";
+
+import { api } from "..";
 
 export type BadgeMetaDataApiResponse = {
   data: BadgeMetaData;

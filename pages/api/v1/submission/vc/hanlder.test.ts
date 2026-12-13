@@ -1,12 +1,13 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import { createRequest, createResponse } from "node-mocks-http";
 
-import handler from "./index.api";
 
 import { sendCabinetForVc } from "@/server/services/submission.service";
 import { getWalletId } from "@/server/services/wallet.service";
 import { api } from "@/share/api";
 import { loginJwt } from "@/test-server/mocks/api/login/cookie";
+
+import handler from "./index.api";
 
 type ApiRequest = NextApiRequest & ReturnType<typeof createRequest>;
 type ApiResponse = NextApiResponse & ReturnType<typeof createResponse>;

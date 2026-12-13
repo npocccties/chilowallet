@@ -1,9 +1,10 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import { createRequest, createResponse } from "node-mocks-http";
 
+import { api } from "@/share/api";
+
 import handler from "./index.api";
 
-import { api } from "@/share/api";
 
 type ApiRequest = NextApiRequest & ReturnType<typeof createRequest>;
 type ApiResponse = NextApiResponse & ReturnType<typeof createResponse>;

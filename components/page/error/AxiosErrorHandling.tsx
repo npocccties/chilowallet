@@ -155,7 +155,7 @@ const ErrorDialog = ({
   isOpen: boolean;
   setIsOpen: Dispatch<SetStateAction<boolean>>;
 }) => {
-  const cancelRef = useRef();
+  const cancelRef = useRef<HTMLButtonElement>(null);
   const { onClose } = useDisclosure();
 
   return (

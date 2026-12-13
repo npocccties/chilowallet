@@ -1,7 +1,7 @@
-import { api } from "..";
-
 import { axiosClient } from "@/lib/axios";
 import { SendMail, SubmissionEmailRequestParam } from "@/types/api/submission";
+
+import { api } from "..";
 
 type Response = SendMail;
 

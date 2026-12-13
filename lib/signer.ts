@@ -1,7 +1,8 @@
+import { randomUUID } from "crypto";
+
 import { DID, sign } from "@decentralized-identity/ion-tools";
 import { add, getUnixTime } from "date-fns";
 import { JWK, calculateJwkThumbprint } from "jose";
-import { v4 as uuidv4 } from "uuid";
 
 import { DID_ION_KEY_ID, SIOP_VALIDITY_IN_MINUTES } from "../configs";
 
@@ -100,7 +101,7 @@ export class Signer {
         iat: getUnixTime(Date.now()),
         exp: getUnixTime(add(new Date(), { minutes: SIOP_VALIDITY_IN_MINUTES })),
         did: this.did,
-        jti: uuidv4().toUpperCase(),
+        jti: randomUUID().toUpperCase(),
         sub: await calculateJwkThumbprint(this.keyPair.publicJwk),
         sub_jwk: {
           ...this.keyPair.publicJwk,
@@ -145,7 +146,7 @@ export class Signer {
         iat: getUnixTime(Date.now()),
         exp: getUnixTime(add(new Date(), { minutes: SIOP_VALIDITY_IN_MINUTES })),
         nbf: getUnixTime(Date.now()),
-        jti: uuidv4().toUpperCase(),
+        jti: randomUUID().toUpperCase(),
         vp: {
           "@context": ["https://www.w3.org/2018/credentials/v1"],
           type: ["VerifiablePresentation"],

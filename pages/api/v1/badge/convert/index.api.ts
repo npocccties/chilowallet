@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-import type { NextApiRequest, NextApiResponse } from "next";
 
 import { errors } from "@/constants/error";
 import { logEndForApi, logStartForApi, logStatus } from "@/constants/log";
@@ -12,6 +11,8 @@ import { getWalletId } from "@/server/services/wallet.service";
 import { api } from "@/share/api";
 import { BadgeImportRequestParam } from "@/types/api/badge";
 import { ErrorResponse } from "@/types/api/error";
+
+import type { NextApiRequest, NextApiResponse } from "next";
 
 type RequestBody = BadgeImportRequestParam;
 
